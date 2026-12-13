@@ -20,6 +20,11 @@ void bdb_identify_callback(u8 endpoint, u16 srcAddr, u16 identifyTime);
 void zdo_leave_indication_callback(nlme_leave_ind_t *pLeaveInd);
 void zdo_leave_confirmation_callback(nlme_leave_cnf_t *pLeaveCnf);
 
+// Stack tunables from the SDK's zb_config.c
+extern u8  NWK_NEIGHBORTBL_ADD_LQITHRESHOLD;
+extern u8  NWK_NEIGHBOR_SEND_OUTGOING_THRESHOLD;
+extern u32 TRANSPORT_NETWORK_KEY_WAIT_TIME;
+
 // Network status tracking
 static hal_network_status_change_callback_t network_status_change_callback =
     NULL;
@@ -196,6 +201,14 @@ uint32_t hal_zigbee_get_poll_rate_ms(void) {
 
 void telink_zigbee_hal_network_init(void) {
     zb_init();
+    // SDK defaults: a neighbour heard below LQI 69 is not kept, a next hop
+    // that hears us at cost above 5 is not used, and a joiner waits 2 s for
+    // the network key. Stock Tuya routers do use such links, so with the
+    // defaults this firmware cannot reach a stock neighbour over a weak link
+    // and cannot join through one that is several hops from the coordinator.
+    NWK_NEIGHBORTBL_ADD_LQITHRESHOLD     = 0x10;
+    NWK_NEIGHBOR_SEND_OUTGOING_THRESHOLD = 7;
+    TRANSPORT_NETWORK_KEY_WAIT_TIME      = 10 * 1000;
     zb_zdoCbRegister(&zdo_callbacks);
     af_powerDescPowerModeUpdate(POWER_MODE_RECEIVER_COMES_PERIODICALLY);
 }
