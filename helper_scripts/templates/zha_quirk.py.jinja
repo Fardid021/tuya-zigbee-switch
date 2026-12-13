@@ -107,6 +107,13 @@ class CustomBasicCluster(CustomCluster, Basic):
 
     class AttributeDefs(foundation.BaseAttributeDefs):
 
+        device_config = ZCLAttributeDef(
+            id=0xff00,
+            type=t.LongCharacterString,
+            access="rw",
+            is_manufacturer_specific=False,
+        )
+
         networkIndicator = ZCLAttributeDef(
             id=0xff01,
             type=t.Bool,

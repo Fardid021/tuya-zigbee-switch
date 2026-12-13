@@ -75,6 +75,9 @@ battery_t battery = {
 };
 
 uint32_t parse_int(const char *s);
+#ifdef HAL_TELINK
+void route_pref_add(const char *hex);
+#endif
 char *seek_until(char *cursor, char needle);
 char *extract_next_entry(char **cursor);
 
@@ -293,6 +296,14 @@ void parse_config() {
                     ZCL_ONOFF_CONFIGURATION_SWITCH_TYPE_MOMENTARY;
             }
         }
+#ifdef HAL_TELINK
+        else if (entry[0] == 'N') {
+            // N<hex>: route through this neighbour when possible. <hex> is
+            // the last 2-8 bytes of its IEEE address, e.g. N92b1a6fc.
+            // ponytail: Telink only, see telink/patch_sdk/mac_recv_hook.c
+            route_pref_add(entry + 1);
+        }
+#endif
     }
 
     peripherals_init();

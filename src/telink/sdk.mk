@@ -163,6 +163,8 @@ sdk-clean:
 
 # Special compiler flags for specific SDK files
 $(BUILD_DIR)/sdk/proj/drivers/drv_nv.o: GCC_FLAGS += -Dnv_resetToFactoryNew=nv_resetToFactoryNew__sdk
+# Received frames go through patch_sdk/mac_recv_hook.c before the stack sees them
+$(BUILD_DIR)/sdk/zigbee/mac/mac_phy.o: GCC_FLAGS += -Dzb_macDataRecvHandler=route_pref_recv_hook
 
 $(SDK_OBJS): GCC_FLAGS += -fpack-struct
 
