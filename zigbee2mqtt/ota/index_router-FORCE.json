@@ -1,12 +1,12 @@
 [
   {
-    "fileName": "tlc_switch-1.1.4-e9475b26-forced.zigbee",
+    "fileName": "tlc_switch-1.1.5-0f8e3d94-forced.zigbee",
     "fileVersion": 4294967295,
-    "fileSize": 183058,
-    "url": "https://github.com/Fardid021/tuya-zigbee-switch/raw/c587951c4c00d1ccdb78a6a477edad5eecd0e249/bin/router/MODULE_MOES_ZM4LT1_TS0001/tlc_switch-1.1.4-e9475b26-forced.zigbee",
+    "fileSize": 183090,
+    "url": "https://github.com/Fardid021/tuya-zigbee-switch/raw/refs/heads/zm4lt1-pinout_build/bin/router/MODULE_MOES_ZM4LT1_TS0001/tlc_switch-1.1.5-0f8e3d94-forced.zigbee",
     "imageType": 43575,
     "manufacturerCode": 4417,
-    "sha512": "e89896a119105a03511fd8d933e5896eb60d8d1ae74d2463205e02c2374f01add79e3141e7700779232cf54bebc0470bdecd6bd3e597f63e9094c6e76b67b0c0",
+    "sha512": "05f315bc9c0762af0ad28de2263283b844aa8b53e08f73fe1d1619fd23a0ee9024a3cfd2b7ce8b894479970b0fdca4648b60afa627ea19b322e37a29a6ac6e6d",
     "otaHeaderString": "Telink OTA Image\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
     "manufacturerName": [
       "_TZ3000_afgzktgb",
