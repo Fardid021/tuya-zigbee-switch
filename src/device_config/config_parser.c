@@ -298,8 +298,9 @@ void parse_config() {
         }
 #ifdef HAL_TELINK
         else if (entry[0] == 'N') {
-            // N<hex>: route through this neighbour when possible. <hex> is
-            // the last 2-8 bytes of its IEEE address, e.g. N92b1a6fc.
+            // N<hex>: route only through the neighbours listed this way.
+            // <hex> is the last 2-8 bytes of the neighbour's IEEE address,
+            // e.g. N92b1a6fc. Up to 6 entries.
             // ponytail: Telink only, see telink/patch_sdk/mac_recv_hook.c
             route_pref_add(entry + 1);
         }

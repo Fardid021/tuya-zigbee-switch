@@ -17,6 +17,7 @@
 #include "hal/zigbee.h"
 
 int real_main(startup_state_e state);
+void route_pref_task(void); // patch_sdk/mac_recv_hook.c
 
 static _attribute_ram_code_sec_ bool is_bootloader_mode(void) {
     // Check if we are in bootloader mode by reading the flag
@@ -79,6 +80,7 @@ int real_main(startup_state_e state) {
         ev_main();
         drv_wd_clear();
         tl_zbTaskProcedure();
+        route_pref_task();
         drv_wd_clear();
         app_task();
         drv_wd_clear();

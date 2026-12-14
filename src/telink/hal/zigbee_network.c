@@ -20,6 +20,9 @@ void bdb_identify_callback(u8 endpoint, u16 srcAddr, u16 identifyTime);
 void zdo_leave_indication_callback(nlme_leave_ind_t *pLeaveInd);
 void zdo_leave_confirmation_callback(nlme_leave_cnf_t *pLeaveCnf);
 
+// patch_sdk/mac_recv_hook.c
+void route_pref_relax(void);
+
 // Stack tunables from the SDK's zb_config.c
 extern u8  NWK_NEIGHBORTBL_ADD_LQITHRESHOLD;
 extern u8  NWK_NEIGHBOR_SEND_OUTGOING_THRESHOLD;
@@ -81,6 +84,9 @@ void zdo_leave_confirmation_callback(nlme_leave_cnf_t *pLeaveCnf) {
 }
 
 void bdb_init_callback(u8 status, u8 joinedNetwork) {
+    if (!joinedNetwork) {
+        route_pref_relax();
+    }
     if (status == BDB_INIT_STATUS_SUCCESS) {
         if (joinedNetwork) {
             ota_queryStart(OTA_QUERY_INTERVAL);
